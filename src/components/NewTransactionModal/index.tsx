@@ -3,14 +3,14 @@ import { CloseButton, Content, Overlay, TransactionType, TransactionTypeButton }
 import { ArrowCircleDown, ArrowCircleUp, X } from "phosphor-react";
 
 import * as z from 'zod'
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 const newTransactionsFormSchema = z.object({
     description: z.string(),
     price: z.number(),
     category: z.string(),
-   // type: z.enum(['income', 'outcome'])
+    type: z.enum(['income', 'outcome'])
 })
 
 type NewTransactionsFormInputs = z.infer<typeof newTransactionsFormSchema>
@@ -18,6 +18,7 @@ type NewTransactionsFormInputs = z.infer<typeof newTransactionsFormSchema>
 
 export function NewTransactionModal(){
     const {
+        control,
         register, 
         handleSubmit,
         formState: {isSubmitting}
@@ -62,16 +63,29 @@ export function NewTransactionModal(){
                             {...register('category')}
                         />
 
-                        <TransactionType >
-                            <TransactionTypeButton variant="income" value="income">
-                                <ArrowCircleUp size={24}/>
-                                Entrada
-                            </TransactionTypeButton>
-                            <TransactionTypeButton variant="outcome" value="outcome">
-                                <ArrowCircleDown size={24}/>
-                                Saida
-                            </TransactionTypeButton>
-                        </TransactionType>
+
+
+                        <Controller 
+                            control={control}
+                            name='type'
+                            render={({field}) => {
+                                return(
+                                    <TransactionType 
+                                        onValueChange={field.onChange}
+                                        value={field.value}
+                                    >
+                                        <TransactionTypeButton variant="income" value="income">
+                                            <ArrowCircleUp size={24}/>
+                                            Entrada
+                                        </TransactionTypeButton>
+                                        <TransactionTypeButton variant="outcome" value="outcome">
+                                            <ArrowCircleDown size={24}/>
+                                            Saida
+                                        </TransactionTypeButton>
+                                    </TransactionType>
+                                )
+                            }}
+                        />
 
                         <button type="submit" disabled={isSubmitting}>Cadastrar</button>
                     </form>
