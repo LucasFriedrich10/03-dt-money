@@ -48,19 +48,19 @@ export function NewTransactionModal(){
                             type="text" 
                             placeholder="Descrição"  
                             required
-                            {...register('description')}
+                            {...register("description")}
                         />
                         <input 
                             type="number"
                             placeholder="Preço"  
                             required
-                            {...register('price', {valueAsNumber: true})}
+                            {...register("price", {valueAsNumber: true})}
                         />
                         <input
                             type="text"
                             placeholder="Categoria"
                             required
-                            {...register('category')}
+                            {...register("category")}
                         />
 
 
